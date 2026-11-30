@@ -1,0 +1,85 @@
+{
+  "schema_version": "partial-v1",
+  "profile": "partial_full",
+  "source_kind": "synthetic",
+  "corpus": {
+    "corpus_seed": 314159,
+    "variants_per_family": 1,
+    "text_rows": 3500,
+    "image_sides": [
+      768,
+      1024
+    ]
+  },
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "segment_kib": [
+    64,
+    128,
+    256
+  ],
+  "models": [
+    "B0",
+    "B1",
+    "M1",
+    "M2"
+  ],
+  "samplers": [
+    "legacy_start",
+    "legacy_interior",
+    "head",
+    "uniform",
+    "random",
+    "adaptive"
+  ],
+  "budgets_bytes": [
+    262144,
+    524288
+  ],
+  "ratios": [
+    0,
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    1
+  ],
+  "layouts": [
+    "head",
+    "middle",
+    "scattered"
+  ],
+  "base_transforms": [
+    "original",
+    "gzip"
+  ],
+  "region_seed": 314159,
+  "sampling_seed": 271828,
+  "scattered_regions": 4,
+  "margin_bytes": 0,
+  "required_positives_grid": [
+    1,
+    2
+  ],
+  "rf": {
+    "n_estimators": 100,
+    "max_depth": 10,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt",
+    "class_weight": "balanced",
+    "n_jobs": 1
+  },
+  "score_threshold_candidates": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "benchmark_warmup": 2,
+  "benchmark_repeats": 2,
+  "bootstrap_replicates": 1000
+}

@@ -90,6 +90,30 @@ Các kết quả sinh tự động được lưu trong `runs/<run-name>/`, bao g
 
 ## Giới hạn và giấy phép
 
-Thử nghiệm hiện tập trung vào phân loại đoạn **đã nén / mã hóa mô phỏng** trên dữ liệu tổng hợp. Dự án không đánh giá hành vi ransomware trên tệp thật, mã hóa một phần, hoặc khả năng phát hiện ở cấp toàn bộ tệp. Không diễn giải metric của các đoạn như tỷ lệ phát hiện ransomware.
+Pipeline gốc phân loại đoạn **đã nén / mã hóa mô phỏng** trên dữ liệu tổng hợp. Pipeline nghiên cứu mới bổ sung quyết định cấp tệp mã hóa một phần trên corpus tổng hợp và nguồn public thật, dùng biến đổi mã hóa có kiểm soát. Cả hai đều không đánh giá ransomware thực hoặc hành vi tiến trình. Không diễn giải metric của đoạn/tệp mô phỏng thành tỷ lệ bảo vệ ransomware.
 
 Repository hiện chưa khai báo giấy phép tổng thể. Nội dung và dữ liệu tham khảo bên thứ ba có điều khoản riêng; cần kiểm tra nguồn và giấy phép tương ứng trước khi sử dụng hoặc phân phối lại.
+# Nghiên cứu mã hóa một phần
+
+CLI riêng đã có tại `scripts/run_partial.py`; đọc [protocol](docs/partial_encryption_protocol.md) và [tiến độ](docs/KE_HOACH_PHAT_TRIEN.md) trước khi diễn giải kết quả.
+
+Phần nhập nguồn thực và collector có giới hạn dung lượng được mô tả trong [hướng dẫn nguồn thực](docs/real_source_acquisition.md). Full nguồn thực chỉ được chấp nhận sau pilot hoàn tất và kiểm tra nguồn/group/work/hash không giao nhau.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/run_partial.py pipeline --config configs/partial_smoke.json --run partial-smoke-new
+.\.venv\Scripts\python.exe -X utf8 scripts/run_partial.py pipeline --config configs/partial_smoke.json --run partial-smoke-new --resume
+.\.venv\Scripts\python.exe -X utf8 scripts/run_partial.py pipeline --config configs/partial_pilot.json --run partial-pilot-new --dry-run
+```
+
+Dùng tên run mới cho mỗi config/protocol. Kết quả cấp tệp ở `runs/<run>/results/RESULTS.md`, trace/metrics/CI/benchmark trong `results/test/`. Nguồn thực đã tải đủ 150 tệp, pilot 25/full 125 nguồn đã chạy xong ma trận 64 KiB/256 KiB budget/3 seeds. Đọc [báo cáo nghiệm thu](docs/partial_final_report.md) và [hướng dẫn bàn giao/tái lập](docs/partial_handoff.md). T09–T10 có metrics/CI/error/benchmark/audit, tests cuối 86 passed ở hai venv, fresh smoke và replay pilot đạt. Size/budget mở rộng chưa đo được nêu rõ trong báo cáo. Khóa và metadata phục hồi chỉ giữ trong `private/`, không thuộc gói bàn giao.
+
+## Nghiên cứu quality-v2 đang thực hiện
+
+[Kế hoạch vòng hai](docs/KE_HOACH_NANG_CHAT_LUONG_NGHIEN_CUU.md) ưu tiên giảm báo nhầm và mixed training. CLI riêng `scripts/run_quality.py`; [protocol](docs/quality_v2_protocol.md), [usage](docs/quality_v2_usage.md) và [development report](docs/quality_v2_development_report.md) phân biệt exploratory với confirmation độc lập. V1 artifacts/ZIP giữ nguyên; ZIP v2 dùng tên riêng.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/run_quality.py pipeline --config configs/quality_v2_smoke.json --run quality-v2-smoke-new
+.\.venv-repro\Scripts\python.exe -X utf8 scripts/replay_quality.py --run quality-v2-smoke-new
+```
+
+V2 có101 tests đạt trong hai môi trường; smoke/pilot development và replay đã chạy. Nguồn mới đang thu thập; chưa mở confirmation và chưa tuyên bố cải thiện được xác nhận. Không dùng150 nguồn cũ đã xem như holdout xác nhận mới; lock/confirmation bị chặn nếu nguồn/partition/code chưa đủ điều kiện.

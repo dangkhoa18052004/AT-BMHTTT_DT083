@@ -1,5 +1,43 @@
 # Trạng thái thực nghiệm và bàn giao
 
+## Quality-v2 đang triển khai — 2026-11-30, buổi tối (+07:00)
+
+Đây là kế hoạch nghiên cứu mới, tách khỏi nghiệm thu vòng một bên dưới. **Chưa mở confirmation v2; chưa có kết luận cải thiện được xác nhận.** Đọc [kế hoạch vòng hai](KE_HOACH_NANG_CHAT_LUONG_NGHIEN_CUU.md), [protocol](quality_v2_protocol.md), [báo cáo development](quality_v2_development_report.md) và [hướng dẫn](quality_v2_usage.md).
+
+- R01/R02 có bằng chứng: hashes toàn run/ZIP v1 giữ nguyên; phân tích hậu nghiệm8400 uniform file observations và kiểm byte thật3443 segments, feature/overlap/error/k1-k2 tables có truy nguyên.
+- E0/E1/E2 có CLI/schema riêng dưới dt083.quality_v2; threshold selection theo FPR5/10%, bank mixed cutoff25/50%, matched A/B/C caps/groups và class/group/source weights. Smoke03/fresh01 và pilot01 là exploratory trên nguồn cũ, phải chạy lại selection trên validation mới.
+- **101 tests đạt ở cả hai venv**, JUnit results/tests-quality-v2-development*.xml. Replay smoke v2 có8960 score rows/32 selected decisions khớp tolerance1e-12, mọi reference v1 hashes không đổi. V1 full resume vẫn đạt; không ghi đè ZIP v1 đã nghiệm thu.
+- Pilot cũ30 train/15 validation groups đã đo fit/score/search/resources. Target5 có E1 primary recall0.02778, E2 0.05556; target10 E2 kém E1. Đây không phải confirmation và0/15 FP không chứng minh population FPR0.
+- Plan acquisition220 files mới, exclude toàn150 v1; tải21/220 tại19:18. Collector/supervisor **đang chạy nền**, HTTP429 chờ600s đúng Retry-After. Trạng thái live: runs/quality-v2-acquisition-01/status.json, collector.log và supervisor.log. Chưa đủ200 groups sau near-duplicate audit nên R03 chưa DONE, R06/R07 chưa nghiệm thu.
+- Supervisor tự nối tiếp development/lock/confirmation/report/package khi acquisition và gates đạt; lỗi/thiếu nguồn/lock mismatch dừng rõ. Package v2 tên riêng, loại keys/private/raw bytes; package development không đồng nghĩa bàn giao confirmation cuối.
+
+## Nghiệm thu T07–T10 — 2026-11-30, sau 16:06 (+07:00)
+
+**Đã hoàn tất pipeline và bàn giao cho ma trận 64 KiB/đoạn, budget 256 KiB/tệp, ba seed 42/123/2026 đã khóa trước test.** Báo cáo chính: [partial_final_report](partial_final_report.md); hướng dẫn kiểm tra/tái lập: [partial_handoff](partial_handoff.md). Các cập nhật BLOCKED/16 file dưới đây là lịch sử trước khi downloader hoàn tất.
+
+- Nguồn thực: 150 Commons files/98,758,674 byte đã kiểm chứng; pilot 25 và full 125 nguồn/nhóm không giao nhau, JPEG/PNG/PDF/OGG/WebM.
+- Full `partial-real-full-01` đủ 7 stage: 3.500 biến thể, 50.400 predictions, 159.176 sample reads, 100.800 benchmark jobs. Final review recompute metrics/paired group CI, giải mã toàn corpus và kiểm model/config/source/output hashes/cohort/budget đều đạt; 6.250 nonces không trùng. Artifact `results/final_review/verification.json` trong run.
+- Uniform recall mean 0.5021–0.5887 và FPR 0.1267–0.2333; adaptive giữ nguyên predictions, giảm byte trung bình 21.93–26.15%. Prevalence nhân tạo 92.86%; không quảng bá precision hay kết quả như ransomware detection thực tế.
+- 86 tests cuối đạt cả hai venv; fresh smoke `partial-handoff-fresh-20261130`/resume/replay đạt; pilot thực replay độc lập đạt 3.360 predictions/10.721 reads. `results/tests-final*.xml`, `final_environment.json` và replay artifacts là bằng chứng.
+- ZIP và checksum: `results/DT083_submission.zip`, `submission_sha256.txt`; CRC/per-entry hashes/required docs/model provenance/key and third-party corpus byte exclusion kiểm ở `submission_verification.json`.
+
+Các size 128/256 KiB, budget khác, calibration và vị trí adaptive thông minh chưa nghiên cứu, đã hoãn trước test theo scope kiểm soát quy mô. Không coi ba seed là ba dataset độc lập. Không có tiến trình train còn cần cho ma trận đã nghiệm thu; không commit/push.
+
+## Cập nhật nguồn thực — 2026-11-30
+
+Đã có importer provenance/checksum/magic, exact/near-duplicate grouping trước split và collector danh sách tải giới hạn. Plan Commons có 150 file/98,758,674 planned bytes thuộc JPEG/PNG/PDF/OGG/WebM. Đã kiểm chứng tải **16 JPEG/11,471,567 byte**, prepare `partial-real-import-check-01` cho **16 nguồn/16 nhóm**. Chưa chạy pilot/full nguồn thực; T07 đang BLOCKED bởi HTTP 429 lặp lại, Retry-After 600 giây. Trạng thái và thời điểm retry trong `runs/partial-acquisition-20261130/acquisition_status.json`; hướng dẫn tiếp tục tại [nguồn thực](real_source_acquisition.md).
+
+**86 tests đạt ở cả .venv và .venv-repro**, JUnit `results/tests-real-import.xml` và `tests-real-import-fresh.xml`. Smoke revision mới `partial-smoke-20261130-01` đủ 7 stage, resume/replay đạt; 300 predictions/678 reads, audit mandatory không giao hash qua split. Có cohort một đoạn/nhiều đoạn, FPR control riêng, benchmark summary và stopping ablation. Field counts mới là `n_negative`/`n_positive`; toàn bộ kết quả model đã báo cáo hiện vẫn thuộc synthetic.
+
+Full gate đã triển khai: >=100 nguồn/nhóm, >=4 họ định dạng, pilot thực hoàn tất, không giao source/group/work/hash với full, matching segment size. Không có bằng chứng đủ điều kiện chỉ từ metadata plan; không đánh dấu T07–T10 hoàn thành.
+
+## Cập nhật nghiên cứu mã hóa một phần — 2026-11-29
+
+Đã triển khai CLI `scripts/run_partial.py` và các module corpus/sampling/file inference/evaluation/reporting mới. T01–T06 có smoke tích hợp và bằng chứng; T07 đang thực hiện pilot tổng hợp, phần nguồn thực và nghiên cứu chính thức chưa hoàn tất. Đọc [kết quả mới](partial_encryption_results.md), [protocol](partial_encryption_protocol.md) và [bảng tiến độ](KE_HOACH_PHAT_TRIEN.md).
+
+80 tests đạt ở `.venv` và `.venv-repro` (`results/tests-partial*.xml`). `partial-smoke-03` có 60 nguồn/12 nhóm/300 biến thể, kiểm tra nguồn/round-trip/nonce/hash đạt; replay 300 predictions/678 reads giống semantic outputs và score trong tolerance 1e-12. Pilot `partial-pilot-01` dùng 50 nguồn tổng hợp/10 nhóm/1400 biến thể. Các số lịch sử phía dưới thuộc pipeline segment-level cũ, không đổi thành kết quả nghiên cứu file-level.
+
+
 Tài liệu này sinh từ artifact đã lưu; không tự điền kết quả chưa đo. Các đường dẫn tương đối với DT083.
 
 ## Đã triển khai
