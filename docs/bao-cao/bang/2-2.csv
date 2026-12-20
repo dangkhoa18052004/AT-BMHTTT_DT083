@@ -1,0 +1,5 @@
+﻿"Phương án","Đầu vào","Vai trò trong so sánh"
+"B0","Shannon entropy","Ngưỡng đơn giản"
+"B1","Shannon entropy","RF với cùng một đặc trưng"
+"M1","Entropy, χ², tương quan byte, tỷ lệ bit 1, runs z","Kiểm tra thông tin thống kê bổ sung"
+"M2","Các đặc trưng M1 và tỷ lệ nén lại zlib","Kiểm tra ích lợi của nén lại"

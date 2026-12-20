@@ -1,0 +1,6 @@
+﻿"Chỉ số","Công thức","Ý nghĩa"
+"Recall","TP / (TP + FN)","Khả năng tìm đúng mẫu dương tính"
+"FPR","FP / (FP + TN)","Tỷ lệ đối chứng bị báo nhầm"
+"Precision","TP / (TP + FP)","Độ đúng của các dự đoán dương tính"
+"F1","2TP / (2TP + FP + FN)","Kết hợp precision và recall"
+"Accuracy","(TP + TN) / N","Tỷ lệ dự đoán đúng trên toàn bộ mẫu"

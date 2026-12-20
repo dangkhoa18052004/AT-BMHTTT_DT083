@@ -2,7 +2,7 @@
 
 Ngày lập: 2026-11-30, Asia/Saigon.
 
-Trạng thái: **Đang triển khai vòng hai. R01–R02 đã có bằng chứng; E0/E1/E2 đã chạy smoke/pilot exploratory trên nguồn cũ, 101 tests đạt ở hai môi trường. R03 đang tải 220 nguồn mới, chưa đủ để nghiệm thu partition hoặc mở confirmation. Collector và supervisor đang chạy nền, tuân thủ Retry-After. Chưa có kết quả xác nhận cải thiện chất lượng v2.**
+Trạng thái: **R01–R09 đã có bằng chứng nghiệm thu nghiên cứu. Run quality-v2-confirm-02 hoàn tất confirmation/benchmark lúc09:23 ngày2026-12-01; audit cuối đạt09:47, report/handoff và ZIP v2 được kiểm lại sau đó. Kết quả âm: E2 primary recall5/10 thấp hơn E1 3.18pp, CI95%[-5.53;-1.06]pp; không xác nhận cải thiện. 219 nhóm mới gồm109 validation/110 confirmation. Xem quality_v2_final_report.md và quality_v2_handoff.md để đọc kết luận, giới hạn và bằng chứng.**
 
 Mục tiêu: giảm báo nhầm và cải thiện phát hiện mã hóa mô phỏng tỷ lệ thấp, đồng thời giữ phép so sánh tái lập, độc lập và có giới hạn diễn giải rõ ràng. Tiếp tục phát triển Python/CLI; không làm website, GUI, watcher, driver hoặc cơ chế dừng tiến trình.
 
@@ -243,13 +243,13 @@ Trước confirmation, lock code/config/model/feature schema, nguồn/split, can
 | --- | --- | --- | --- | --- |
 | R01 | Bảo toàn vòng một, viết protocol v2 | Không | baseline_reference.json kiểm read-only toàn run v1/ZIP; docs/quality_v2_protocol.md khóa primary metric/targets/grid/weighting | DONE |
 | R02 | Phân tích FP/FN và overlap từ dữ liệu cũ | R01 | quality-v2-development-audit-01: 8400 uniform file observations, 3443 unique segments re-read/hash; feature/overlap/error examples/k1-k2/one-segment tables | DONE |
-| R03 | Thu thập, phân nhóm và khóa partition nguồn mới | R01 | quality-v2-acquisition-01 plan220 mới, exclusion toàn150 v1; đang fetch theo Retry-After, chưa đủ200 nhóm sau audit; chưa có partition xác nhận | DOING |
-| R04 | E0/E1: baseline và FPR-constrained selection | R02 | Smoke/pilot có grid/feasibility/validation candidates và không mở confirmation; còn phải chọn lại trên validation mới sau R03 | DOING |
-| R05 | E2: mixed training và ablations | R04 | Mixed schema/caps/labels/weights/provenance/fit timings đã kiểm; pilot30 train/15 validation cũ, exploratory; còn validation mới/final candidate | DOING |
-| R06 | Khóa protocol và ứng viên xác nhận | R03–R05 | Đã có lock/hash/feasibility/source guards và tests, nhưng chưa đủ nguồn mới để tạo lock xác nhận thực | TODO |
-| R07 | Confirmation, paired CI và benchmark | R06 | Code/fixture tests cho paired CI2000/zero-event interval/benchmark/resume đã có; chưa mở confirmation trên nguồn mới | TODO |
-| R08 | Viết kết luận, giới hạn, báo cáo mới | R07 | docs/quality_v2_development_report.md chỉ exploratory; code xuất final report sau confirmation, chưa có báo cáo xác nhận thực | TODO |
-| R09 | Kiểm tra tái lập và bàn giao v2 | R08 | 101 tests ở hai venv, smoke/replay v2 và v1 regression đạt; package development tên riêng; nghiệm thu confirmation/report/package cuối còn chờ R07–R08 | DOING |
+| R03 | Thu thập, phân nhóm và khóa partition nguồn mới | R01 | Tải220/220; loại1 MPO metadata JPEG trước split; quality-v2-confirm-02/source_partition_audit:219 new groups,109 validation/110 confirmation; audit đối chiếu toàn150 v1; source exclusions có hash/lý do | DONE |
+| R04 | E0/E1: baseline và FPR-constrained selection | R02 | quality-v2-confirm-02: chọn lại trên109 validation groups; candidate_grid/validation_candidates/selected_candidates; 1962 ứng viên toàn grid, không dùng confirmation để chọn | DONE |
+| R05 | E2: mixed training và ablations | R04 | 36 bundles,75 train groups,16800 bank views,1200 fit segments/bundle (600/600), weights/caps/labels/provenance/fit costs và pilot/resource estimates đã lưu | DONE |
+| R06 | Khóa protocol và ứng viên xác nhận | R03–R05 | locked_protocol/lock_commit lúc08:54:27 trước confirmation_opened08:54:39; code/config/source/model/weight/env hashes và16 rules/primary contrast đã khóa | DONE |
+| R07 | Confirmation, paired CI và benchmark | R06 | 49280 predictions (16 rules×3080 files),110 groups; paired CI2000, FPR/group binomial intervals,24640 benchmark jobs; fixed/adaptive equality và receipt/resume đạt | DONE |
+| R08 | Viết kết luận, giới hạn, báo cáo mới | R07 | docs/quality_v2_final_report.md và confirmation report; kết quả âm/trade-off, mọi target/ablation/sensitivity nằm trong CSV; không tune sau test | DONE |
+| R09 | Kiểm tra tái lập và bàn giao v2 | R08 | 102 tests đạt cả hai venv; validation replay585984 scores/96 decisions; audit cuối6132 file/16800 train-segment round-trips, weights/CI/trace/budget/benchmark đạt; fresh smoke/replay và ZIP v2 có verification, v1 nguyên vẹn | DONE |
 
 R03 thu thập có thể tiến hành song song về mặt công việc với R02/R04 nhưng không bắt buộc nhiều agent. Các công việc development chưa có validation mới phải đánh dấu exploratory trên dữ liệu cũ; kết quả chọn cuối phải chạy lại theo partition v2.
 
@@ -300,3 +300,28 @@ Nhật ký khởi tạo 2026-11-30: đã lập kế hoạch vòng hai dựa trê
 - Thêm docs/quality_v2_development_report.md ghi hypotheses/pilot trade-offs; write_quality_report.py chỉ xuất final report sau confirmation_commit. package_quality.py tạo ZIP v2 riêng, kiểm CRC/entry hashes/model provenance/loại key/raw bytes và old ZIP unchanged. Đây là gói development, chưa đồng nghĩa R09 cuối DONE.
 - Lỗi triển khai đã sửa: validation wrapper thiếu results directory (smoke01), fit API chưa tự tạo results khi unit fixture gọi trực tiếp. Smoke02 là development revision đang sửa, không dùng để nghiệm thu; revision ổn định smoke03/fresh01 có replay/resume. Không sửa lock để ép tái dùng run khác revision.
 - Bước tiếp: giám sát collector/supervisor; chỉ sau acquisition đủ và near-duplicate gate đạt mới dùng validation mới và khóa confirmation. Sau confirmation thực, rà soát paired recall/FPR uncertainty và trade-offs, report/package verification, cập nhật R03–R09 theo artifact; không đánh dấu hoàn tất chỉ vì tiến trình đã được khởi động.
+
+### Tiếp tục 2026-12-01, từ08:41 (+07:00)
+
+- Kiểm tra trạng thái: download220/220 đã hoàn tất ngày2026-11-30 lúc23:12; supervisor sau đó dừng ở prepare do source_import strict-format check. Run quality-v2-confirm-01 chỉ có prepare DOING, **chưa mở confirmation**, không có kết quả model mới. Mốc ước lượng đêm trước không đạt do lỗi import này.
+- Chẩn đoán toàn220 nguồn mới bằng Pillow: commons_81993632 có actual_format=MPO, metadata source_type=jpeg. SHA256 fff8a998fe928a3b59a944565bb3a94d3108afae01f3b4f38d85cd9cf0a7c33b; acquisition bytes/hash vẫn đúng. Không retag/convert âm thầm hoặc thay tiêu chí bằng kết quả test.
+- Sửa riêng quality_v2/data.py: preflight content-format/verify/signature trên nguồn mới, ghi exclusions gồm ID/type/format/hash trước partition. Importer/module v1/old ZIP giữ nguyên. Thêm regression test ảnh có format khác khai báo. Tests liên quan9 passed; full regression đang ghi results/tests-quality-v2-import-fix*.xml.
+- Tạo run mới quality-v2-confirm-02, giữ nguyên run01 lỗi để audit; scripts/continue_quality_after_import.py chạy nền pipeline→resource→lock→confirm→replay/resume→report/package theo gates. Logs mới: quality-v2-acquisition-01/supervisor-20261201.log và .err.log. Không có collector tải lại hoặc sửa corpus gốc.
+- R03 DOING→DONE sau prepare thực: source_partition_audit.json xác minh train75 nhóm v1/unused75, new validation109 và confirmation110 nhóm;1 content-format exclusion, không giao source/group/hash các partitions. Tổng219 nhóm mới vượt mốc>=200; nguồn thứ hai ngoài Commons vẫn chưa có.
+- Chưa mở confirmation tại phiên kiểm tra nguồn này. R04/R05 đang được chạy lại trên validation mới; chỉ lock khi stages/code/config/inputs khớp. Không đánh dấu R06–R09 DONE khi mới khởi động pipeline.
+
+### Kết quả chạy tiếp ngày2026-12-01, kiểm tra lúc09:40 (+07:00)
+
+- Development thực trên109 validation groups hoàn tất08:54:09, 36 E2 models/75 train groups. Lock08:54:27, confirmation mở08:54:39, hoàn tất confirmation/benchmark09:23:09, report/package tự động khoảng09:25. Không chỉnh model/rule/partition sau mở confirmation.
+- R04–R08→DONE bằng artifact thực, không dùng fixture thay confirmation. E0 đủ4 models, E1 và E2 target5/10, A/B/C và sensitivity trên cùng partition. 1962 candidate rows, 16 locked rules;49280 file predictions,24640 benchmark jobs. Validation replay thực585984 score rows/96 selected decisions khớp1e-12; confirmation resume chỉ kiểm receipt, không chấm test lại.
+- Kết quả primary: E1 low-ratio recall0.08333, E2 0.05152; delta -0.03182, paired group CI95%[-0.05530;-0.01061],2000 replicates/110groups. Không đạt tiêu chí cải thiện, không đạt mốc thực tiễn+5pp. E1 FPR original3/110/GZIP7/110, E2 2/110 và5/110. E1 observed GZIP FPR6.36% không đạt target5; E2 observed4.55% nhưng upper uncertainty còn rộng (~10.29% group-any-alert). Không tuyên bố population FPR<=5% hay mixed training tốt hơn.
+- Tests sau sửa import:102 passed trong .venv (79.82s) và .venv-repro (94.45s), results/tests-quality-v2-import-fix*.xml. Core source/model code giữ nguyên sau lock; audit/bàn giao bổ sung dưới scripts/audit_v2.py và finish_v2_handoff.py chỉ đọc kết quả, không chọn lại threshold.
+- R09 đang kiểm tra cuối: read-only lock/receipt/v1 source hashes, crypto toàn corpus và bank, weights/caps/labels, recompute metrics/CI/budgets/trace/benchmark, fresh smoke ở môi trường thứ hai và ZIP kiểm lại sau thêm handoff. Tình trạng verification.json/replay_verification.json cũ là development/validation-only; final audit riêng ghi trạng thái confirmation đã hoàn thành, không sửa artifacts cũ để khớp.
+
+### Nghiệm thu cuối 2026-12-01, từ09:47 (+07:00)
+
+- R09 DOING→DONE. scripts/audit_v2.py đọc-only xác minh lock/confirmation receipt, v1 all reference hashes,369 source hashes, isolation109 validation/110 confirmation,6132 whole-file round-trips,16800 training-segment round-trips, nonce unique theo key, labels/caps/weights đúng;49280 predictions/195552 traces/24640 benchmark jobs; metrics và paired CI recompute khớp, fixed/adaptive cùng decisions, budget/cohort/hash audit đạt. Artifact: quality-v2-confirm-02/results/final_audit/verification.json, audited_at09:47:45.
+- Fresh smoke sau import fix bằng .venv-repro: quality-v2-smoke-import-fix-01 đủ6 stages; replay/resume dùng đúng code revision. Confirmation resume môi trường thứ hai chỉ kiểm hashes/receipt; không mở test lại và không chọn threshold mới. Tests102 passed ở cả hai venv đã có JUnit.
+- scripts/finish_v2_handoff.py tạo docs/quality_v2_handoff.md và final_audit/REVIEWED_RESULTS.md, bảng toàn16 locked rules bao gồm secondary/sensitivity, paired recall/FPR CI, FPR upper uncertainty, prevalence scenarios, benchmark median/p95/byte thật và giới hạn. Bổ sung link từ báo cáo chính; không sửa locked results hoặc receipt để đổi kết luận.
+- Kết luận: nghiên cứu và mã đã nghiệm thu với kết quả âm. E2 giảm recall5/10 soE1; FPR point estimates thấp hơn nhưng CI delta chứa0. E1 GZIP6.36% vượt observed target5; E2 GZIP4.55% đạt point target nhưng upper group-any-alert CI~10.29%, không chứng minh population FPR<=5%. Nguồn vẫn chỉ Commons; không có bằng chứng chuyển miền sang collection khác.
+- ZIP v2 riêng được tạo/kiểm lại sau thêm audit/handoff; verification ở results/quality-v2-confirm-02_package_verification.json, archive DT083_quality_v2_quality-v2-confirm-02.zip. Old results/DT083_submission.zip giữ nguyên SHA256 đã nghiệm thu. Mọi future tuning sau confirmation phải dùng protocol và holdout mới; không còn công việc bắt buộc chưa làm trong phạm vi R01–R09 đã khai báo.

@@ -1,6 +1,6 @@
 # Chạy và tiếp tục nghiên cứu quality-v2
 
-Ngày: 2026-11-30, Asia/Saigon. Đây là nhánh riêng; [protocol](quality_v2_protocol.md) và [kế hoạch](KE_HOACH_NANG_CHAT_LUONG_NGHIEN_CUU.md) phân biệt development với confirmation. Chưa có kết quả xác nhận v2 tại thời điểm tài liệu này được viết.
+Ngày lập2026-11-30, cập nhật nghiệm thu2026-12-01, Asia/Saigon. Đây là nhánh riêng; [protocol](quality_v2_protocol.md) và [kế hoạch](KE_HOACH_NANG_CHAT_LUONG_NGHIEN_CUU.md) phân biệt development với confirmation. **Run chính đã hoàn tất: quality-v2-confirm-02**, sau khi run01 dừng lỗi MPO trước test; [báo cáo](quality_v2_final_report.md) và [handoff](quality_v2_handoff.md) ghi kết quả âm, audit và lệnh đúng revision. Phần mô tả collector/supervisor bên dưới giữ quy trình đã dùng; không khởi chạy lại nghiên cứu trên cùng confirmation để tuning.
 
 ## Artifact và bảo toàn
 

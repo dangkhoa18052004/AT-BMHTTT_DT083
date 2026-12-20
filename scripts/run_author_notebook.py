@@ -35,7 +35,7 @@ def main():
     from nbclient import NotebookClient
     from jupyter_client import KernelManager
     out = ROOT/'runs'/args.run
-    out.mkdir(exist_ok=False)
+    out.mkdir(parents=True, exist_ok=False)
     (out/'runner_source.py').write_bytes(Path(__file__).read_bytes())
     (out/'pyvenv.cfg').write_bytes((Path(sys.prefix)/'pyvenv.cfg').read_bytes())
     log = (out/'execution.log').open('x',encoding='utf-8',buffering=1)

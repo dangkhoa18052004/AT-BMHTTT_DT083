@@ -1,0 +1,7 @@
+﻿"Thành phần","Cấu hình và vai trò"
+"E0","Giữ mô hình và luật v1 để đo trên nguồn mới."
+"E1","Giữ mô hình, chọn lại ngưỡng đoạn và k trên validation."
+"E2","Huấn luyện lại với dữ liệu đoạn; chọn luật trên validation."
+"Train","75 nhóm, tối đa 16 đoạn mỗi nhóm; 600 âm và 600 dương cho mỗi nhánh A/B/C và cutoff."
+"Validation","109 nhóm mới; FPR mục tiêu 5% riêng cho tệp gốc và GZIP; 10% là phân tích phụ."
+"Confirmation","110 nhóm mới; chỉ mở sau khóa mô hình, nguồn, trọng số, ngưỡng và luật."

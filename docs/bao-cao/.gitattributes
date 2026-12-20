@@ -1,0 +1,4 @@
+# Preserve original experiment hashes across Windows and Unix clones.
+du-lieu/** -text
+bang/*.csv -text
+hinh/*.png binary

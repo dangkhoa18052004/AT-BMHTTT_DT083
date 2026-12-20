@@ -1,0 +1,6 @@
+﻿"Giai đoạn","Vai trò","Số nhóm nguồn"
+"V1 pilot","Kiểm tra quy trình","25"
+"V1 full mỗi seed","Train / validation / test","75 / 25 / 25"
+"V2 huấn luyện","Nguồn cũ dùng huấn luyện","75"
+"V2 đóng băng","Nguồn v1 không sử dụng","75"
+"V2 nguồn mới","Validation / confirmation","109 / 110"

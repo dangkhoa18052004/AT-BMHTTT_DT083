@@ -24,8 +24,9 @@ def fetch(url, target):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     records = []
-    records.append(fetch('https://api.github.com/repos/francasino/Ransomware_analysis/commits/main', OUT/'commit.json'))
-    commit = json.loads((OUT/'commit.json').read_text())['sha']
+    # Use the exact revision checked by run_author_notebook.py.
+    commit = '7645cacfb304aa8666f109cba758a3933c579819'
+    records.append(fetch(f'https://api.github.com/repos/francasino/Ransomware_analysis/commits/{commit}', OUT/'commit.json'))
     base = f'https://raw.githubusercontent.com/francasino/Ransomware_analysis/{commit}/'
     paths = ['README.md', 'datasets/readme', 'Ransomware_clean.ipynb', 'hedge_office.ipynb',
              'tests/StatSeeker.py','tests/ais31.py','tests/batteries.py','tests/ent.py',

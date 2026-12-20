@@ -1,0 +1,42 @@
+[
+  {
+    "segment_kib": 64,
+    "url": "https://raw.githubusercontent.com/francasino/Ransomware_analysis/7645cacfb304aa8666f109cba758a3933c579819/datasets/final64.zip",
+    "zip_sha256": "b0be2cccc143aa76f24c28a228f3ed2a6f4a4cadaae5fa56a2446403796d9b97",
+    "csv_sha256": "8ecd6931f9d8f4d1b259cc02f1bdd51d64d5eb6c8277accbaa27b31e8c248e22",
+    "csv_bytes": 38376014,
+    "csv": "data/final64.csv"
+  },
+  {
+    "segment_kib": 128,
+    "url": "https://raw.githubusercontent.com/francasino/Ransomware_analysis/7645cacfb304aa8666f109cba758a3933c579819/datasets/final128.zip",
+    "zip_sha256": "59b283babf921f4c4acd541bc419a2a295773448d0792454070499ca0ebb51ce",
+    "csv_sha256": "9d7ce28c95ff571914b9bd520896f525c52b582b302ac04c233c996b718752a9",
+    "csv_bytes": 36200094,
+    "csv": "data/final128.csv"
+  },
+  {
+    "segment_kib": 256,
+    "url": "https://raw.githubusercontent.com/francasino/Ransomware_analysis/7645cacfb304aa8666f109cba758a3933c579819/datasets/final256.zip",
+    "zip_sha256": "fa0366e65f831b9bed50d34a74e7d9d997233cafc5c58d6ff2885bbb96820eaa",
+    "csv_sha256": "ee5be6a590eb24a57918db09b680839cd07725288c87e5e444c6dc929b2089d0",
+    "csv_bytes": 35097242,
+    "csv": "data/final256.csv"
+  },
+  {
+    "segment_kib": 512,
+    "url": "https://raw.githubusercontent.com/francasino/Ransomware_analysis/7645cacfb304aa8666f109cba758a3933c579819/datasets/final512.zip",
+    "zip_sha256": "b34f9b5f6584daee8007c347a29ce2c16d2a88d438a09613a5e45b303c9a7944",
+    "csv_sha256": "7a8b76c14aa4c7ab25de9b15c37fc27853f7a27ff5b7f386d786543e8d09c94a",
+    "csv_bytes": 34701189,
+    "csv": "data/final512.csv"
+  },
+  {
+    "segment_kib": 1024,
+    "url": "https://raw.githubusercontent.com/francasino/Ransomware_analysis/7645cacfb304aa8666f109cba758a3933c579819/datasets/final1024.zip",
+    "zip_sha256": "7303e019eb4e643c13dbbfc667ffb08bc67507f611a1947611a778d27f4f931b",
+    "csv_sha256": "47f90b08cbffb27628b163a9d34663f4b39fdf0eb73c87098e630059b3973375",
+    "csv_bytes": 34503487,
+    "csv": "data/final1024.csv"
+  }
+]

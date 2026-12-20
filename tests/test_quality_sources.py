@@ -8,6 +8,21 @@ from dt083.partial_corpus import write_jsonl
 from dt083.quality_v2.data import prepare_sources,load_partition
 
 
+def test_mislabeled_image_is_excluded_without_rewriting_v1_importer():
+    import io
+    from PIL import Image
+    from dt083.quality_v2.data import new_source_exclusion
+    data=io.BytesIO()
+    Image.new('RGB',(16,16),(10,20,30)).save(data,format='PNG')
+    raw=data.getvalue()
+    row=dict(source_id='fixture',source_type='jpeg',sha256=sha256(raw))
+    exclusion=new_source_exclusion(raw,row)
+    assert exclusion['reason']=='actual_image_format_differs_from_declared_type'
+    assert exclusion['actual_format']=='PNG' and exclusion['declared_type']=='jpeg'
+    assert row['source_type']=='jpeg'
+    assert new_source_exclusion(raw,{**row,'source_type':'png'}) is None
+
+
 def test_partition_excludes_all_v1_and_exact_alias_before_holdout(tmp_path):
     old=tmp_path/'old';new=tmp_path/'new';old.mkdir();new.mkdir()
     def rows(directory,prefix,count):

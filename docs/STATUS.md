@@ -1,5 +1,22 @@
 # Trạng thái thực nghiệm và bàn giao
 
+## Quality-v2 nghiệm thu — 2026-12-01, từ09:47 (+07:00)
+
+**R01–R09 đã có bằng chứng hoàn tất nghiên cứu**, với kết quả âm: không xác nhận E2 cải thiện soE1. Pipeline thực kết thúc confirmation/benchmark09:23, report/package tự động09:25, audit cuối09:47. Run chính `quality-v2-confirm-02`; [báo cáo](quality_v2_final_report.md), [nghiệm thu/tái lập](quality_v2_handoff.md), [kế hoạch](KE_HOACH_NANG_CHAT_LUONG_NGHIEN_CUU.md).
+
+- 219 new groups sau loại1 MPO,109 validation/110 confirmation, audit đối chiếu toàn150 nguồn v1;75 train/75 unused v1. Primary seed42, targets5/10%,36 E2 bundles và16 rules khóa trước test.
+- 49280 confirmation predictions,195552 trace reads,24640 benchmark jobs. Primary recall E1=8.33%, E2=5.15%; delta=-3.18pp, paired group CI95%[-5.53;-1.06]pp (2000 reps). E1 FPR original2.73%/GZIP6.36%; E2 1.82%/4.55%. Không bảo đảm FPR quần thể5% và không tuning sau test.
+- 102 tests đạt trong cả .venv/.venv-repro. Full validation replay585984 scores/96 selected decisions đạt; fresh smoke/replay sau import fix và receipt resume đạt. Final audit kiểm6132 file/16800 training-segment round-trips, weights/labels/cohorts/budget/metrics/CI/benchmark và mọi v1 reference hashes.
+- Gói mới `results/DT083_quality_v2_quality-v2-confirm-02.zip`, verification tại `results/quality-v2-confirm-02_package_verification.json`; loại khóa/private/raw/third-party corpus bytes, ZIP v1 giữ nguyên. Nguồn thứ hai ngoài Commons, calibration và sampling thông minh là hướng tiếp theo, không phải kết quả đã đo.
+
+Các mục đang chạy/BLOCKED bên dưới giữ lịch sử trước nghiệm thu; không phải trạng thái hiện tại.
+
+## V2 tiếp tục sau sửa import — 2026-12-01, từ08:41 (+07:00)
+
+Đã tải đủ220/220 nguồn mới. Supervisor cũ dừng khi importer phát hiện một tệp ảnh actual MPO có metadata JPEG, chưa mở confirmation. Đã thêm content-format preflight/exclusion riêng v2, giữ nguyên v1; chạy tiếp bằng `quality-v2-confirm-02`, log tại `runs/quality-v2-acquisition-01/supervisor-20261201.log` và `.err.log`.
+
+R03 đã đạt source audit:219 new groups sau loại1 MPO,109 validation/110 confirmation; train75 nhóm v1 và unused75, partitions không giao source/group/hash. Run01 lỗi được giữ để audit. R04/R05 đang chạy lại trên validation mới trước lock, **chưa có kết quả confirmation v2** tại thời điểm cập nhật này. Các số21/220 ở mục lịch sử buổi tối bên dưới đã được giải quyết.
+
 ## Quality-v2 đang triển khai — 2026-11-30, buổi tối (+07:00)
 
 Đây là kế hoạch nghiên cứu mới, tách khỏi nghiệm thu vòng một bên dưới. **Chưa mở confirmation v2; chưa có kết luận cải thiện được xác nhận.** Đọc [kế hoạch vòng hai](KE_HOACH_NANG_CHAT_LUONG_NGHIEN_CUU.md), [protocol](quality_v2_protocol.md), [báo cáo development](quality_v2_development_report.md) và [hướng dẫn](quality_v2_usage.md).

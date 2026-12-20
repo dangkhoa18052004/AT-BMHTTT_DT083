@@ -1,6 +1,10 @@
-# DT083 — Phân tích entropy trên các đoạn tệp
+# DT083 — Phát hiện ransomware bằng entropy theo đoạn tệp
 
-DT083 là nguyên mẫu nghiên cứu bằng Python để phân loại các đoạn dữ liệu tệp tổng hợp thành **đã nén** hoặc **đã mã hóa mô phỏng**. Dự án khảo sát đặc trưng entropy, một số mô hình phân loại và chi phí xử lý theo từng đoạn.
+Dự án kiểm tra liệu các đặc trưng thống kê có phân biệt được đoạn tệp đã nén với đoạn mã hóa và liệu mô hình có nhận ra tệp chỉ bị mã hóa một phần. Phần tái lập chạy nhánh Random Forest từ CSV của tác giả. Phần mở rộng đo recall, báo nhầm và chi phí đọc trên các bản sao dữ liệu công khai được biến đổi có kiểm soát.
+
+**[Mở danh mục 10 hình và 17 bảng](docs/bao-cao/DANH_MUC.md)** · [Số liệu và hướng dẫn tái lập](docs/bao-cao/) · [Đối chiếu bài báo](docs/paper_mapping.md)
+
+Để kiểm tra các bảng kết quả ngay sau khi tải mã nguồn, chạy `python scripts/verify_report.py` từ thư mục gốc với Python 3.12. Lệnh này sử dụng thư viện chuẩn, không tải dữ liệu.
 
 > **Phạm vi an toàn:** Đây không phải công cụ phát hiện ransomware. Dự án không tải hoặc chạy mã độc, không quét máy, không xóa tệp và không dừng tiến trình.
 
@@ -12,7 +16,7 @@ DT083 là nguyên mẫu nghiên cứu bằng Python để phân loại các đo�
 - Ghi lại metric, phân tích lỗi và benchmark trong thư mục của từng lần chạy.
 - Cung cấp CLI cho toàn pipeline hoặc từng bước riêng.
 
-Corpus hiện tại được sinh từ **12 nhóm mẫu thủ tục**; nhiều tệp biến thể trong cùng nhóm không phải là các nguồn độc lập. Kết quả chỉ phản ánh corpus tổng hợp và không đại diện cho tệp thực hay khả năng phát hiện ransomware.
+Riêng nhánh tổng hợp sử dụng **12 nhóm mẫu thủ tục**; nhiều tệp biến thể trong cùng nhóm không phải là các nguồn độc lập. Kết quả của nhánh này chỉ phản ánh corpus tổng hợp và không đại diện cho tệp thực hay khả năng phát hiện ransomware.
 
 ## Yêu cầu
 
@@ -93,27 +97,19 @@ Các kết quả sinh tự động được lưu trong `runs/<run-name>/`, bao g
 Pipeline gốc phân loại đoạn **đã nén / mã hóa mô phỏng** trên dữ liệu tổng hợp. Pipeline nghiên cứu mới bổ sung quyết định cấp tệp mã hóa một phần trên corpus tổng hợp và nguồn public thật, dùng biến đổi mã hóa có kiểm soát. Cả hai đều không đánh giá ransomware thực hoặc hành vi tiến trình. Không diễn giải metric của đoạn/tệp mô phỏng thành tỷ lệ bảo vệ ransomware.
 
 Repository hiện chưa khai báo giấy phép tổng thể. Nội dung và dữ liệu tham khảo bên thứ ba có điều khoản riêng; cần kiểm tra nguồn và giấy phép tương ứng trước khi sử dụng hoặc phân phối lại.
-# Nghiên cứu mã hóa một phần
+## Thử nghiệm mã hóa một phần
 
-CLI riêng đã có tại `scripts/run_partial.py`; đọc [protocol](docs/partial_encryption_protocol.md) và [tiến độ](docs/KE_HOACH_PHAT_TRIEN.md) trước khi diễn giải kết quả.
-
-Phần nhập nguồn thực và collector có giới hạn dung lượng được mô tả trong [hướng dẫn nguồn thực](docs/real_source_acquisition.md). Full nguồn thực chỉ được chấp nhận sau pilot hoàn tất và kiểm tra nguồn/group/work/hash không giao nhau.
+Hai lệnh sau tạo dữ liệu tổng hợp và kiểm tra lại dự đoán trên cùng dữ liệu đã lưu. Chọn tên mới nếu đã có thư mục chạy trùng tên.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 scripts/run_partial.py pipeline --config configs/partial_smoke.json --run partial-smoke-new
-.\.venv\Scripts\python.exe -X utf8 scripts/run_partial.py pipeline --config configs/partial_smoke.json --run partial-smoke-new --resume
-.\.venv\Scripts\python.exe -X utf8 scripts/run_partial.py pipeline --config configs/partial_pilot.json --run partial-pilot-new --dry-run
+.\.venv\Scripts\python.exe -X utf8 scripts/replay_partial.py --run partial-smoke-new
 ```
 
-Dùng tên run mới cho mỗi config/protocol. Kết quả cấp tệp ở `runs/<run>/results/RESULTS.md`, trace/metrics/CI/benchmark trong `results/test/`. Nguồn thực đã tải đủ 150 tệp, pilot 25/full 125 nguồn đã chạy xong ma trận 64 KiB/256 KiB budget/3 seeds. Đọc [báo cáo nghiệm thu](docs/partial_final_report.md) và [hướng dẫn bàn giao/tái lập](docs/partial_handoff.md). T09–T10 có metrics/CI/error/benchmark/audit, tests cuối 86 passed ở hai venv, fresh smoke và replay pilot đạt. Size/budget mở rộng chưa đo được nêu rõ trong báo cáo. Khóa và metadata phục hồi chỉ giữ trong `private/`, không thuộc gói bàn giao.
+Với dữ liệu Commons, cần khôi phục nguồn, chạy v1 thăm dò rồi chạy v1 đầy đủ trước khi dùng quality-v2. [Hướng dẫn từng bước](docs/bao-cao/README.md) có lệnh tải theo mã băm, chạy từng vòng và tái lập nhánh tác giả. Xem [phương pháp v1](docs/partial_encryption_protocol.md), [kết quả v1](docs/partial_final_report.md) và [hồ sơ v1](docs/partial_handoff.md).
 
-## Nghiên cứu quality-v2 đang thực hiện
+## Kết quả xác nhận quality-v2
 
-[Kế hoạch vòng hai](docs/KE_HOACH_NANG_CHAT_LUONG_NGHIEN_CUU.md) ưu tiên giảm báo nhầm và mixed training. CLI riêng `scripts/run_quality.py`; [protocol](docs/quality_v2_protocol.md), [usage](docs/quality_v2_usage.md) và [development report](docs/quality_v2_development_report.md) phân biệt exploratory với confirmation độc lập. V1 artifacts/ZIP giữ nguyên; ZIP v2 dùng tên riêng.
+Trên 110 nhóm mới, recall chính của E1 đạt 8,33% và E2 đạt 5,15%. Chênh lệch E2 − E1 là −3,18 điểm phần trăm. Thí nghiệm chưa xác nhận cải thiện. Các nguồn vẫn thuộc Wikimedia Commons, nên chưa có kết luận về khả năng áp dụng cho bộ dữ liệu khác.
 
-```powershell
-.\.venv\Scripts\python.exe -X utf8 scripts/run_quality.py pipeline --config configs/quality_v2_smoke.json --run quality-v2-smoke-new
-.\.venv-repro\Scripts\python.exe -X utf8 scripts/replay_quality.py --run quality-v2-smoke-new
-```
-
-V2 có101 tests đạt trong hai môi trường; smoke/pilot development và replay đã chạy. Nguồn mới đang thu thập; chưa mở confirmation và chưa tuyên bố cải thiện được xác nhận. Không dùng150 nguồn cũ đã xem như holdout xác nhận mới; lock/confirmation bị chặn nếu nguồn/partition/code chưa đủ điều kiện.
+Xem [thiết kế](docs/quality_v2_protocol.md), [báo cáo kết quả](docs/quality_v2_final_report.md) và [kiểm tra lại](docs/quality_v2_handoff.md). Các tệp ZIP nêu trong nhật ký nghiên cứu là bản lưu cục bộ.

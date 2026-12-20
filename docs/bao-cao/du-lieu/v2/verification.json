@@ -1,0 +1,31 @@
+{
+  "run": "quality-v2-confirm-02",
+  "audited_at": "2026-12-01T09:47:45.735457+07:00",
+  "confirmation_complete": true,
+  "locked_inputs_verified": true,
+  "confirmation_receipt_verified": true,
+  "v1_all_reference_hashes_unchanged": true,
+  "validation_groups": 109,
+  "confirmation_groups": 110,
+  "source_files": 369,
+  "source_hashes_verified": true,
+  "whole_file_round_trips": 6132,
+  "training_segment_round_trips": 16800,
+  "nonces_unique_per_key": true,
+  "training_labels_caps_weights_verified": true,
+  "confirmation_rows": 49280,
+  "trace_rows": 195552,
+  "benchmark_rows": 24640,
+  "metrics_and_paired_ci_recomputed": true,
+  "comparison_cohorts_and_budget_verified": true,
+  "no_observed_development_confirmation_segment_hash_overlap": true,
+  "fixed_adaptive_predictions_identical": true,
+  "primary_recall_delta": -0.03181818181818182,
+  "registered_quality_improvement_confirmed": false,
+  "limitations": [
+    "single Commons collection",
+    "near-duplicate heuristic, not semantic independence proof",
+    "population FPR target not established",
+    "replay verification is validation-only; no new tuning or confirmation inference"
+  ]
+}

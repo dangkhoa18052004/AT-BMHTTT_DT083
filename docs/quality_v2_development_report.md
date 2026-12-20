@@ -2,6 +2,8 @@
 
 Ngày: 2026-11-30, Asia/Saigon. Tài liệu này ghi bằng chứng R01/R02 và pilot R04/R05 trên nguồn vòng một đã xem. **Chưa mở confirmation độc lập; không kết luận cải thiện được xác nhận.**
 
+Cập nhật2026-12-01: phần development này giữ lịch sử trước confirmation. Nghiên cứu độc lập đã chạy xong và có kết quả âm; đọc [báo cáo cuối](quality_v2_final_report.md) và [nghiệm thu](quality_v2_handoff.md), không dùng bảng pilot dưới đây thay kết quả confirmation.
+
 ## Bảo toàn và phân tích lỗi
 
 `runs/quality-v2-development-audit-01/results/baseline_reference.json` lưu hash đọc-only toàn artifact `partial-real-full-01` và ZIP v1. R02 đọc lại 3443 unique segments, hash khớp; 8400 uniform file observations qua model/seed được phân tích hậu nghiệm. Đây không phải 8400 nguồn độc lập.

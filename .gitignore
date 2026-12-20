@@ -17,3 +17,20 @@ pytest-cache-files-*/
 
 # Local audit notes
 /KIEM_TRA_REPO_TAC_GIA.md
+
+# Keep local drafts, test caches, credentials and key material out of Git.
+/output/
+/tmp/
+/.test-tmp/
+/.playwright-cli/
+/*.pptx
+.env
+.env.*
+!.env.example
+private/
+*.pem
+*.key
+*.p12
+*.pfx
+*.joblib
+*.pyc

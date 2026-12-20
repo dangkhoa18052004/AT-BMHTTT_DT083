@@ -1,0 +1,13 @@
+split_seed,segment_kib,model_id,budget_bytes,ablation,paired_files,prediction_disagreements,mean_bytes_saved,recall_delta
+42,64,B0,262144,disable adaptive stopping; use uniform full sequence,700,0,74055.68,0.0
+42,64,B1,262144,disable adaptive stopping; use uniform full sequence,700,0,64974.26285714286,0.0
+42,64,M1,262144,disable adaptive stopping; use uniform full sequence,700,0,53645.897142857146,0.0
+42,64,M2,262144,disable adaptive stopping; use uniform full sequence,700,0,61229.34857142857,0.0
+123,64,B0,262144,disable adaptive stopping; use uniform full sequence,700,0,68812.8,0.0
+123,64,B1,262144,disable adaptive stopping; use uniform full sequence,700,0,68344.68571428572,0.0
+123,64,M1,262144,disable adaptive stopping; use uniform full sequence,700,0,61791.08571428571,0.0
+123,64,M2,262144,disable adaptive stopping; use uniform full sequence,700,0,62540.06857142857,0.0
+2026,64,B0,262144,disable adaptive stopping; use uniform full sequence,700,0,61791.08571428571,0.0
+2026,64,B1,262144,disable adaptive stopping; use uniform full sequence,700,0,64880.64,0.0
+2026,64,M1,262144,disable adaptive stopping; use uniform full sequence,700,0,56173.71428571428,0.0
+2026,64,M2,262144,disable adaptive stopping; use uniform full sequence,700,0,54488.502857142856,0.0

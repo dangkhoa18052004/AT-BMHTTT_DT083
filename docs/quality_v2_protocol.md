@@ -1,6 +1,8 @@
 # Protocol vòng hai — quality-v2
 
-Đăng ký ngày 2026-11-30 trước confirmation. Chưa có kết quả xác nhận vòng hai. Đọc cùng `KE_HOACH_NANG_CHAT_LUONG_NGHIEN_CUU.md`.
+Đăng ký ngày2026-11-30, sửa eligibility ngày2026-12-01 trước confirmation lock. Confirmation thực của quality-v2-confirm-02 mở08:54:39 và hoàn tất09:23:09 ngày2026-12-01; audit cuối09:47 đạt. Không có cải thiện chất lượng được xác nhận theo tiêu chí đã đăng ký; không đổi protocol/model/rule sau test. Đọc `quality_v2_final_report.md`, `quality_v2_handoff.md` và `KE_HOACH_NANG_CHAT_LUONG_NGHIEN_CUU.md`.
+
+Cập nhật eligibility trước confirmation ngày2026-12-01: nguồn mới chỉ nhận JPEG/PNG đúng định dạng Pillow xác minh và PDF/OGG/WebM đúng magic signature như importer v1. Metadata MIME có thể khác actual container: exclude, không convert/retag theo kết quả model; ghi ID/declared type/actual format/hash. Một MPO khai báo JPEG đã bị loại, acquisition220 còn219 nguồn/nhóm đủ điều kiện; fixed split109 validation/110 confirmation. Thay đổi này thực hiện sau lỗi prepare run01 nhưng trước bất kỳ confirmation feature/score nào; run02 mới giữ code/config hash nhất quán, không sửa lock cũ.
 
 ## Bảo toàn và phân vùng
 

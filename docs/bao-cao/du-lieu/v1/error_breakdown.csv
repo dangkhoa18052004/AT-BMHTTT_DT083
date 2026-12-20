@@ -1,0 +1,13 @@
+model_id,diagnostic,observations
+B0,classifier_miss,630
+B0,false_alert,32
+B0,sampling_miss,172
+B1,classifier_miss,650
+B1,false_alert,35
+B1,sampling_miss,171
+M1,classifier_miss,776
+M1,false_alert,19
+M1,sampling_miss,195
+M2,classifier_miss,752
+M2,false_alert,22
+M2,sampling_miss,189

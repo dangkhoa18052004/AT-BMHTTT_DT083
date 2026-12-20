@@ -1,0 +1,10 @@
+{
+  "run": "quality-v2-confirm-02",
+  "partition": "validation only",
+  "confirmation_opened": false,
+  "score_rows": 585984,
+  "selected_decision_checks": 96,
+  "absolute_score_tolerance": 1e-12,
+  "v1_all_reference_hashes_unchanged": true,
+  "note": "Actual validation bytes/features/predictions replay; not cached-feature latency"
+}

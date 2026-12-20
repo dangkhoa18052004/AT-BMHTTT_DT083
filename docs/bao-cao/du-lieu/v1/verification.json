@@ -1,0 +1,22 @@
+{
+  "run": "partial-real-full-01",
+  "reviewed_at": "2026-11-30T17:49:06.823553+07:00",
+  "all_stages_and_recorded_outputs_verified": true,
+  "protocol_and_model_inputs_match_lock": true,
+  "source_files": 125,
+  "variants": 3500,
+  "whole_file_round_trips": true,
+  "clear_bytes_unchanged": true,
+  "unique_nonces": 6250,
+  "metrics_recomputed": true,
+  "paired_group_ci_recomputed": true,
+  "identical_comparison_cohorts": true,
+  "prediction_rows": 50400,
+  "sample_rows": 159176,
+  "benchmark_rows": 100800,
+  "benchmark_decisions_and_bytes_match_test": true,
+  "adaptive_fixed_prediction_disagreements": 0,
+  "budget_and_trace_counts_verified": true,
+  "source_snapshot_files": 43,
+  "lock_sha256": "29424a3f11108b22e96b2be72d48be7625fd73d9075b132a6c7e34b49fdbae1a"
+}

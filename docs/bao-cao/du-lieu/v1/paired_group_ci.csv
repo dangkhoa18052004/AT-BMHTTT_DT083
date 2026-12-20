@@ -1,0 +1,25 @@
+split_seed,segment_kib,model_id,budget_bytes,comparison,metric,estimate,lower_95,upper_95,groups,replicates,valid_replicates,interpretation
+42,64,B0,262144,adaptive-minus-uniform,recall_delta,0.0,0.0,0.0,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+42,64,B0,262144,adaptive-minus-uniform,mean_bytes_saved,74055.68,62816.256,86133.02857142857,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+42,64,B1,262144,adaptive-minus-uniform,recall_delta,0.0,0.0,0.0,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+42,64,B1,262144,adaptive-minus-uniform,mean_bytes_saved,64974.26285714286,55422.39085714286,75836.85485714287,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+42,64,M1,262144,adaptive-minus-uniform,recall_delta,0.0,0.0,0.0,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+42,64,M1,262144,adaptive-minus-uniform,mean_bytes_saved,53645.897142857146,45407.08571428571,63853.12914285714,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+42,64,M2,262144,adaptive-minus-uniform,recall_delta,0.0,0.0,0.0,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+42,64,M2,262144,adaptive-minus-uniform,mean_bytes_saved,61229.34857142857,51209.36228571429,72934.54628571428,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+123,64,B0,262144,adaptive-minus-uniform,recall_delta,0.0,0.0,0.0,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+123,64,B0,262144,adaptive-minus-uniform,mean_bytes_saved,68812.8,57760.62171428571,80237.12914285714,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+123,64,B1,262144,adaptive-minus-uniform,recall_delta,0.0,0.0,0.0,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+123,64,B1,262144,adaptive-minus-uniform,mean_bytes_saved,68344.68571428572,56829.07428571428,80609.28,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+123,64,M1,262144,adaptive-minus-uniform,recall_delta,0.0,0.0,0.0,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+123,64,M1,262144,adaptive-minus-uniform,mean_bytes_saved,61791.08571428571,53168.42057142857,72276.84571428571,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+123,64,M2,262144,adaptive-minus-uniform,recall_delta,0.0,0.0,0.0,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+123,64,M2,262144,adaptive-minus-uniform,mean_bytes_saved,62540.06857142857,53081.81942857144,73592.24685714285,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+2026,64,B0,262144,adaptive-minus-uniform,recall_delta,0.0,0.0,0.0,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+2026,64,B0,262144,adaptive-minus-uniform,mean_bytes_saved,61791.08571428571,52990.537142857145,70498.01142857142,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+2026,64,B1,262144,adaptive-minus-uniform,recall_delta,0.0,0.0,0.0,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+2026,64,B1,262144,adaptive-minus-uniform,mean_bytes_saved,64880.64,55986.46857142857,73402.66057142858,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+2026,64,M1,262144,adaptive-minus-uniform,recall_delta,0.0,0.0,0.0,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+2026,64,M1,262144,adaptive-minus-uniform,mean_bytes_saved,56173.71428571428,47092.29714285714,65358.11657142856,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+2026,64,M2,262144,adaptive-minus-uniform,recall_delta,0.0,0.0,0.0,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
+2026,64,M2,262144,adaptive-minus-uniform,mean_bytes_saved,54488.502857142856,46343.31428571429,62832.63999999999,25,1000,1000,group bootstrap within each split seed; inspect group count and corpus scope
